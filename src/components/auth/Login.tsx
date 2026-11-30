@@ -48,37 +48,34 @@ const Login: React.FC = () => {
     }
 
     return (
-        <div style={{ textAlign: 'center', marginTop: '50px' }}>
-            <h1>Login</h1>
-            {errorMessage && (
-                <div style={{ color: 'red', margin: '10px' }}>
-                    {errorMessage}
-                </div>
-            )}
-            <form onSubmit={handleSubmit}>
-                <input
-                    type="text"
-                    placeholder="Username"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    style={{ margin: '10px', padding: '10px', fontSize: '16px' }}
-                />
-                <br />
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    style={{ margin: '10px', padding: '10px', fontSize: '16px' }}
-                />
-                <br />
-                <button
-                    type="submit"
-                    style={{ margin: '10px', padding: '10px 20px', fontSize: '16px', cursor: 'pointer' }}
-                >
-                    Login
-                </button>
-            </form>
+        <div className="auth-canvas">
+            <div className="odoo-card odoo-card--auth">
+                <h1 className="odoo-card__title">Login</h1>
+                {errorMessage && (
+                    <div className="odoo-alert odoo-alert--danger" role="alert">
+                        {errorMessage}
+                    </div>
+                )}
+                <form className="odoo-form" onSubmit={handleSubmit}>
+                    <input
+                        type="text"
+                        placeholder="Username"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        className="odoo-input"
+                    />
+                    <input
+                        type="password"
+                        placeholder="Password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="odoo-input"
+                    />
+                    <button type="submit" className="odoo-btn odoo-btn--full">
+                        Login
+                    </button>
+                </form>
+            </div>
         </div>
     );
 };
