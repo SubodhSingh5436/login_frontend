@@ -6,6 +6,7 @@ import Signup from './components/auth/Signup';
 import Welcome from './components/auth/Welcome';
 import Home from './components/Home';
 import ProtectedRoute from './components/auth/ProtectedRoute';
+import AppShell from './components/layout/AppShell';
 
 const App: React.FC = () => (
     <AuthProvider>
@@ -18,7 +19,9 @@ const App: React.FC = () => (
                     path="/home" 
                     element={
                         <ProtectedRoute>
-                            <Home />
+                            <AppShell>
+                                <Home />
+                            </AppShell>
                         </ProtectedRoute>
                     } 
                 />

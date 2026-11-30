@@ -31,53 +31,48 @@ const Signup: React.FC = () => {
     };
 
     return (
-        <div style={{ textAlign: 'center', marginTop: '50px' }}>
-            <h1>Signup</h1>
-            {errorMessage && (
-                <div style={{ color: 'red', margin: '10px' }}>
-                    {errorMessage}
-                </div>
-            )}
-            <form onSubmit={handleSubmit}>
-                <input
-                    type="text"
-                    placeholder="Username"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    style={{ margin: '10px', padding: '10px', fontSize: '16px' }}
-                />
-                <br />
-                <input
-                    type="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    style={{ margin: '10px', padding: '10px', fontSize: '16px' }}
-                />
-                <br />
-                <input
-                    type="text"
-                    placeholder="Phone"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    style={{ margin: '10px', padding: '10px', fontSize: '16px' }}
-                />
-                <br />
-                <input
-                    type="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    style={{ margin: '10px', padding: '10px', fontSize: '16px' }}
-                />
-                <br />
-                <button
-                    type="submit"
-                    style={{ margin: '10px', padding: '10px 20px', fontSize: '16px', cursor: 'pointer' }}
-                >
-                    Signup
-                </button>
-            </form>
+        <div className="auth-canvas">
+            <div className="odoo-card odoo-card--auth">
+                <h1 className="odoo-card__title">Signup</h1>
+                {errorMessage && (
+                    <div className="odoo-alert odoo-alert--danger" role="alert">
+                        {errorMessage}
+                    </div>
+                )}
+                <form className="odoo-form" onSubmit={handleSubmit}>
+                    <input
+                        type="text"
+                        placeholder="Username"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        className="odoo-input"
+                    />
+                    <input
+                        type="email"
+                        placeholder="Email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="odoo-input"
+                    />
+                    <input
+                        type="text"
+                        placeholder="Phone"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="odoo-input"
+                    />
+                    <input
+                        type="password"
+                        placeholder="Password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="odoo-input"
+                    />
+                    <button type="submit" className="odoo-btn odoo-btn--full">
+                        Signup
+                    </button>
+                </form>
+            </div>
         </div>
     );
 };
